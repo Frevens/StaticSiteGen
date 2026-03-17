@@ -1,5 +1,6 @@
+import sys
 import os
-
+from generate_page import generate_pages_recursive
 
 def copy_directory(src, dst):
 
@@ -49,19 +50,24 @@ def delete_directory(path):
 
 def main():
 
-    src = "static"
-    dst = "public"
+    basepath = sys.argv[1] if len(sys.argv) > 1 else "/"
 
-    # limpiar destino
+    src = "static"
+    dst = "docs"   # 👈 CAMBIO IMPORTANTE
+
     delete_directory(dst)
 
     if os.path.exists(dst):
         os.rmdir(dst)
 
-    # copiar contenido
     copy_directory(src, dst)
-    print("SRC:", src)
-    print("DST:", dst)
 
+    generate_pages_recursive(
+        "content",
+        "template.html",
+        dst,
+        basepath
+    )
+ 
 if __name__ == "__main__":
     main()
